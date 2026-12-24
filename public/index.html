@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Ayzen Letters</title>
+ <link rel="stylesheet" href="/style.css">
+ <script defer src="/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <path id="star" d="M0-8 Q1-1 6 0 Q1 1 0 8 Q-1 1-6 0 Q-1-1 0-8" fill="#ffe8b3"/>
+  <path id="heart" d="M0 10 C-24-5-6-17 0-7 C6-17 24-5 0 10" fill="#ff8095"/>
+  <g id="bunny" stroke="#59304a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <path fill="currentColor" d="M-30 8 C-65 50-48 86-9 83 C35 91 49 60 33 8Z"/>
+   <circle cx="-46" cy="66" r="13" fill="currentColor"/>
+   <path fill="currentColor" d="M-37-31 C-68-113-22-116-13-42 L-2-43 C-2-126 43-108 24-37 C62-18 64 31 12 35 C-54 42-72 3-37-31Z"/>
+   <path stroke="#f59b96" stroke-width="8" d="M-36-77L-28-51 M15-77L12-54"/>
+   <path fill="none" d="M-21-4q5 9 11 0 M17-4q6 9 11 0 M0 5q4 6 8 0q4 6 8 0"/>
+   <path stroke="#fb989c" stroke-width="8" d="M-30 9h7 M33 8h6"/>
+   <ellipse cx="12" cy="78" rx="16" ry="10" fill="currentColor"/>
+  </g>
+ </defs>
+</svg>
+<header>
+ <div class="brand"><svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true"><g transform="rotate(-10 18 16)"><rect x="3" y="6" width="30" height="21" rx="4" fill="none" stroke="#ffb3bc" stroke-width="2"/><path d="M4 8L18 19L32 8" fill="none" stroke="#ffb3bc" stroke-width="2"/><use href="#heart" transform="translate(18 18) scale(.47)"/></g></svg>Ayzen <i>Letters</i></div>
+ <span id="mode"></span><button class="subtle" id="logout" hidden>Lock</button>
+</header>
+<main>
+ <section id="login">
+  <div class="sky">
+   <h1>Wish you<br>were <i>here.</i></h1>
+   <p>Little letters, hugs &amp; kisses for two.</p>
+   <svg viewBox="0 0 480 360" aria-hidden="true">
+    <defs>
+     <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#352950" stop-opacity="0"/><stop offset=".8" stop-color="#db8196"/></linearGradient>
+     <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffefbd"/><stop offset="1" stop-color="#ffb89f"/></linearGradient>
+     <pattern id="stars" width="96" height="73" patternUnits="userSpaceOnUse"><circle cx="34" cy="30" r="1.4" fill="#fff5dc"/><circle cx="78" cy="5" r="1" fill="#ffbcbc"/><circle cx="12" cy="63" r=".9" fill="#fff5dc"/></pattern>
+    </defs>
+    <path fill="url(#dusk)" d="M0 0h480v360H0z"/><path fill="url(#stars)" d="M0 0h480v300H0z"/>
+    <circle cx="378" cy="80" r="62" fill="#ffd397" opacity=".07"/><circle cx="378" cy="80" r="49" fill="#ffd397" opacity=".13"/><circle cx="378" cy="80" r="39" fill="url(#glow)"/>
+    <use href="#star" x="82" y="90"/><use href="#star" x="288" y="81"/><use href="#star" x="399" y="177"/><use href="#star" x="115" y="190"/><use href="#star" x="202" y="72"/>
+    <path fill="#88517c" d="M0 203Q90 187 282 290Q390 199 480 206V360H0Z"/>
+    <path fill="#553662" d="M0 227Q96 273 227 265T480 244V360H0Z"/>
+    <path fill="#302343" d="M0 339Q226 235 480 323V360H0Z"/>
+    <ellipse cx="240" cy="311" rx="124" ry="14" fill="#221931"/>
+    <use href="#bunny" color="#ffbca9" transform="translate(191 225) rotate(10)"/>
+    <use href="#bunny" color="#fff0d6" transform="translate(289 225) scale(-1 1) rotate(10)"/>
+    <path d="M187 273q57 43 62 8q-3-12-30-8 M294 273q-57 43-62 8q3-12 30-8" stroke="#59304a" stroke-width="3" stroke-linecap="round" fill="#ffbca9"/>
+    <path d="M294 273q-57 43-62 8q3-12 30-8" fill="#fff0d6"/>
+    <use href="#heart" transform="translate(240 133) scale(1.4)"/>
+    <use href="#star" x="65" y="298"/><use href="#star" x="378" y="320"/>
+   </svg>
+  </div>
+  <article class="onboard">
+   <div id="welcome">
+    <small>PAIR YOUR MAILBOX</small>
+    <h2>Let’s connect</h2>
+    <p>Both of you get a code. Exchange codes to open your shared mailbox.</p>
+    <form id="begin">
+     <label>Your name<input id="myName" placeholder="e.g. Raj" required maxlength="10" autocomplete="given-name"></label>
+     <label id="setupField" hidden>Personal setup key<input id="setup" type="password" autocomplete="off"></label>
+     <button id="start" disabled>Get my code <span>→</span></button>
+    </form>
+    <details id="existing">
+     <summary>Already paired? Open mailbox</summary>
+     <form id="access">
+      <label>Private access key<input id="key" type="password" required autocomplete="off"></label>
+      <button>Open mailbox</button>
+     </form>
+    </details>
+    <details id="seller" hidden><summary>Seller setup</summary>
+     <form id="create"><label>Seller key<input id="admin" type="password" required autocomplete="off"></label><button>Create two setup keys</button></form>
+     <div id="keys" hidden><p>Give each partner only their own key.</p><label>Partner A<input readonly id="ka"></label><label>Partner B<input readonly id="kb"></label></div>
+    </details>
+   </div>
+   <div id="connect" hidden>
+    <small>YOUR PAIRING CODE</small>
+    <h2 id="greeting"></h2>
+    <div class="ticket"><strong id="code"></strong><button class="subtle" id="copy">Copy code</button></div>
+    <p>Share your name and code with your partner. The code lasts 24 hours.</p>
+    <form id="match">
+     <label>Partner’s name<input id="partner" required maxlength="10" autocomplete="off" placeholder="Their name"></label>
+     <label>Partner’s code<input id="partnerCode" required maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"></label>
+     <button>Pair up ♡</button>
+    </form>
+    <div id="waiting" hidden><h3 id="waitName"></h3><p>They need to enter your name and code too. This page will open automatically.</p><button class="subtle" id="cancel">Change partner</button></div>
+    <div id="renewal" hidden><p>Your code expired.</p><button id="renew">Get a fresh code</button></div>
+   </div>
+  </article>
+ </section>
+ <details id="backup" hidden><summary>Save my private key before closing this tab</summary>
+  <p>Save this key to reopen your mailbox after locking or closing the tab. Keep it private. Anyone with it can read or delete your mailbox.</p>
+  <label>Private access key<input id="personal" readonly type="password"></label>
+  <button id="copyKey">Copy private key</button> <button class="subtle" id="reveal">Show key</button>
+ </details>
+ <div id="desk" hidden>
+  <div class="hero">
+   <div>
+    <small id="who"></small>
+    <h1 id="names"></h1><p id="dates"></p>
+    <div class="gestures">
+     <button id="hug"><span aria-hidden="true">🫂</span> Send hug</button>
+     <button id="kiss"><span aria-hidden="true">💋</span> Send kiss</button>
+    </div>
+   </div>
+   <div class="oled"><small id="clocks"></small><strong id="preview"></strong><span id="symbol">♥</span></div>
+  </div>
+  <div class="bar"><button id="pair" class="subtle">Connect InfoTag</button><button id="sync" hidden class="subtle">Sync now</button><span id="ble">Offline</span></div>
+  <section class="columns">
+   <article class="paper"><small>AIR MAIL</small><h2 id="to"></h2>
+    <textarea id="body" maxlength="96" aria-label="Letter in Roman Hindi or English" placeholder="I kept your side of the bed warm..."></textarea>
+    <div class="hint">96 characters · English or Roman Hindi</div>
+    <div id="chips"></div>
+    <label>Open after · your local time, optional<input type="datetime-local" id="due"></label>
+    <button id="send">Seal &amp; send ♡</button>
+   </article>
+   <article><small>SHARED MAILBOX</small><h2>Our letters</h2><div id="mail"></div></article>
+  </section>
+  <details><summary>Our names, clocks &amp; special dates</summary><div class="columns"><label>Name A<input id="a" maxlength="10"></label><label>Name B<input id="b" maxlength="10"></label><label>Time zone A<select id="za"></select></label><label>Time zone B<select id="zb"></select></label><label>Together since<input type="date" id="start"></label><label>Next meeting<input type="date" id="meet"></label><label>OLED animation<select id="mood"><option>Stars</option><option>Hearts</option><option>Quiet</option></select></label></div><button id="save">Save for both</button></details>
+  <details><summary>Privacy &amp; deletion</summary><p>Lock on shared computers. Clearing a tag and deleting a mailbox are separate actions.</p><button id="wipe">Clear tag</button> <button id="erase">Delete shared mailbox</button></details>
+ </div>
+ <output id="status" role="status"></output>
+</main>
+</body>
+</html>

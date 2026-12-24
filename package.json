@@ -1,0 +1,1 @@
+{"name":"ayzen-letters","private":true,"type":"module","scripts":{"start":"node server.mjs","demo":"node server.mjs --demo"},"dependencies":{"pg":"^8.16.3"},"engines":{"node":">=24"}}
