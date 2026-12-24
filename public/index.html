@@ -21,18 +21,7 @@
    <path stroke="#fb989c" stroke-width="8" d="M-30 9h7 M33 8h6"/>
    <ellipse cx="12" cy="78" rx="16" ry="10" fill="currentColor"/>
   </g>
- </defs>
-</svg>
-<header>
- <div class="brand"><svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true"><g transform="rotate(-10 18 16)"><rect x="3" y="6" width="30" height="21" rx="4" fill="none" stroke="#ffb3bc" stroke-width="2"/><path d="M4 8L18 19L32 8" fill="none" stroke="#ffb3bc" stroke-width="2"/><use href="#heart" transform="translate(18 18) scale(.47)"/></g></svg>Ayzen <i>Letters</i></div>
- <span id="mode"></span><button class="subtle" id="logout" hidden>Lock</button>
-</header>
-<main>
- <section id="login">
-  <div class="sky">
-   <h1>Wish you<br>were <i>here.</i></h1>
-   <p>Little letters, hugs &amp; kisses for two.</p>
-   <svg viewBox="0 0 480 360" aria-hidden="true">
+  <g id="scene">
     <defs>
      <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#352950" stop-opacity="0"/><stop offset=".8" stop-color="#db8196"/></linearGradient>
      <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffefbd"/><stop offset="1" stop-color="#ffb89f"/></linearGradient>
@@ -51,77 +40,175 @@
     <path d="M294 273q-57 43-62 8q3-12 30-8" fill="#fff0d6"/>
     <use href="#heart" transform="translate(240 133) scale(1.4)"/>
     <use href="#star" x="65" y="298"/><use href="#star" x="378" y="320"/>
-   </svg>
+  </g>
+  <g id="envelope" stroke="#863d55" stroke-width="2.4" stroke-linejoin="round">
+   <rect x="9" y="18" width="62" height="45" rx="6" fill="#fff6db"/>
+   <path fill="#ffe0c7" d="M10 60L40 36L70 60Q70 63 65 63H15Q10 63 10 60"/>
+   <path d="M9 22L37 43Q40 45 43 43L71 22" fill="#fff6db"/>
+   <use href="#heart" transform="translate(40 42) scale(.8)"/>
+  </g>
+  <symbol id="icon-letter" viewBox="0 0 80 80">
+   <use href="#envelope" transform="rotate(-10 40 40)"/>
+   <use href="#heart" transform="translate(54 9) rotate(13) scale(.55)"/>
+  </symbol>
+  <symbol id="icon-hug" viewBox="0 0 80 80">
+   <g transform="translate(40 47) scale(.32)">
+    <use href="#bunny" color="#ffb69b" transform="translate(-48 0) rotate(12)"/>
+    <use href="#bunny" color="#fff8e9" transform="translate(48 0) scale(-1 1) rotate(12)"/>
+    <path d="M-48 43Q8 80 11 52Q7 37-16 43" fill="#ffb69b" stroke="#59304a" stroke-width="5"/>
+    <path d="M48 43Q-8 80-11 52Q-7 37 16 43" fill="#fff8e9" stroke="#59304a" stroke-width="5"/>
+   </g>
+   <use href="#heart" transform="translate(40 13) scale(.72)"/>
+  </symbol>
+  <symbol id="icon-kiss" viewBox="0 0 80 80">
+   <g transform="rotate(-12 40 45)" stroke="#923749" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M6 41Q15 43 25 32Q32 23 40 33Q48 23 55 32Q65 43 74 41Q63 66 40 66Q17 66 6 41" fill="#f57b88"/>
+    <path d="M6 41Q19 46 30 42L40 45L50 42Q61 46 74 41Q50 56 40 53Q30 56 6 41" fill="#ae3c5e"/>
+    <path d="M27 58Q33 61 38 61" fill="none" stroke-linecap="round" stroke="#ffe2d1"/>
+   </g>
+   <use href="#heart" transform="translate(53 14) rotate(18) scale(.7)"/>
+   <use href="#heart" transform="translate(66 19) rotate(28) scale(.37)"/>
+  </symbol>
+  <symbol id="icon-gear" viewBox="0 0 24 24">
+   <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M10 2h4l.65 2.8 2 .9L19 4.4 21.6 8l-2 2 .2 3.3 2 1.9-2.4 3.6-2.7-1-2 1.2-.7 3h-4l-.7-3-2-1.2-2.7 1-2.4-3.6 2-1.9.2-3.3-2-2L5 4.4l2.35 1.3 2-.9Z"/>
+    <circle cx="12" cy="12" r="3.4"/>
+   </g>
+  </symbol>
+ </defs>
+</svg>
+<header>
+ <div class="brand"><svg aria-hidden="true"><use href="#icon-letter"/></svg>Ayzen <i>Letters</i></div>
+ <nav id="tools" hidden>
+  <button id="tag" class="plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l11 11-5 5V2l5 5L6 18"/></svg><span>InfoTag</span></button>
+  <button id="settings" class="circle" aria-label="Settings"><svg aria-hidden="true"><use href="#icon-gear"/></svg></button>
+ </nav>
+</header>
+<main>
+ <section id="login">
+  <div class="sky">
+   <svg viewBox="0 0 480 360" aria-hidden="true"><use href="#scene"/></svg>
+   <h1>Wish you<br>were <i>here.</i></h1>
+   <p>Little letters, hugs &amp; kisses for two.</p>
   </div>
   <article class="onboard">
-   <div id="welcome">
-    <small>PAIR YOUR MAILBOX</small>
-    <h2>Let’s connect</h2>
-    <p>Both of you get a code. Exchange codes to open your shared mailbox.</p>
+   <div id="loading"><p>Opening your mailbox…</p><button id="retry" hidden>Try again</button></div>
+   <div id="welcome" hidden>
+    <small id="intro">JUST THE TWO OF YOU</small>
+    <h2 id="title">Let’s start with you</h2>
+    <p id="hint">Make a link to share with your partner.</p>
     <form id="begin">
-     <label>Your name<input id="myName" placeholder="e.g. Raj" required maxlength="10" autocomplete="given-name"></label>
-     <label id="setupField" hidden>Personal setup key<input id="setup" type="password" autocomplete="off"></label>
-     <button id="start" disabled>Get my code <span>→</span></button>
+     <label>Your name<input id="myName" placeholder="Your name or nickname" maxlength="10" required autocomplete="given-name"></label>
+     <label id="codeField" hidden>Invite code<input id="partnerCode" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX" autocapitalize="characters" maxlength="18"></label>
+     <button id="start" class="primary">Create invite</button>
     </form>
-    <details id="existing">
-     <summary>Already paired? Open mailbox</summary>
-     <form id="access">
-      <label>Private access key<input id="key" type="password" required autocomplete="off"></label>
-      <button>Open mailbox</button>
-     </form>
-    </details>
-    <details id="seller" hidden><summary>Seller setup</summary>
-     <form id="create"><label>Seller key<input id="admin" type="password" required autocomplete="off"></label><button>Create two setup keys</button></form>
-     <div id="keys" hidden><p>Give each partner only their own key.</p><label>Partner A<input readonly id="ka"></label><label>Partner B<input readonly id="kb"></label></div>
-    </details>
+    <button id="switch" class="plain">I have an invite code</button>
    </div>
    <div id="connect" hidden>
-    <small>YOUR PAIRING CODE</small>
+    <small>YOUR INVITE</small>
     <h2 id="greeting"></h2>
-    <div class="ticket"><strong id="code"></strong><button class="subtle" id="copy">Copy code</button></div>
-    <p>Share your name and code with your partner. The code lasts 24 hours.</p>
-    <form id="match">
-     <label>Partner’s name<input id="partner" required maxlength="10" autocomplete="off" placeholder="Their name"></label>
-     <label>Partner’s code<input id="partnerCode" required maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"></label>
-     <button>Pair up ♡</button>
-    </form>
-    <div id="waiting" hidden><h3 id="waitName"></h3><p>They need to enter your name and code too. This page will open automatically.</p><button class="subtle" id="cancel">Change partner</button></div>
-    <div id="renewal" hidden><p>Your code expired.</p><button id="renew">Get a fresh code</button></div>
+    <div id="activeInvite">
+     <p>Send this link privately. Your mailbox will open here when your partner joins.</p>
+     <button class="primary" id="share">Share invite</button>
+     <button class="plain" id="copy">Copy link</button>
+     <div class="ticket"><span>Or share this code</span><button id="code" class="plain" title="Copy invite code"></button></div>
+     <p class="fine" id="validity"></p>
+    </div>
+    <div id="renewal" hidden><p>Your invite expired. Make another one to try again.</p><button id="renew" class="primary">New invite</button></div>
+    <button id="joinInstead" class="plain">I have their code</button>
+    <button id="cancel" class="plain">Start over</button>
    </div>
+   <p class="error" id="loginError" role="alert"></p>
+   <button id="recover" class="plain" hidden>Restore my mailbox</button>
   </article>
  </section>
- <details id="backup" hidden><summary>Save my private key before closing this tab</summary>
-  <p>Save this key to reopen your mailbox after locking or closing the tab. Keep it private. Anyone with it can read or delete your mailbox.</p>
-  <label>Private access key<input id="personal" readonly type="password"></label>
-  <button id="copyKey">Copy private key</button> <button class="subtle" id="reveal">Show key</button>
- </details>
- <div id="desk" hidden>
-  <div class="hero">
-   <div>
-    <small id="who"></small>
-    <h1 id="names"></h1><p id="dates"></p>
-    <div class="gestures">
-     <button id="hug"><span aria-hidden="true">🫂</span> Send hug</button>
-     <button id="kiss"><span aria-hidden="true">💋</span> Send kiss</button>
-    </div>
+ <section id="desk" hidden>
+  <div class="cover">
+   <svg viewBox="0 0 480 360" aria-hidden="true"><use href="#scene"/></svg>
+   <div class="couple">
+    <small id="dates">JUST US</small>
+    <h1><span id="me"></span> <i>&amp;</i> <span id="love"></span></h1>
+    <p id="clocks"></p>
    </div>
-   <div class="oled"><small id="clocks"></small><strong id="preview"></strong><span id="symbol">♥</span></div>
   </div>
-  <div class="bar"><button id="pair" class="subtle">Connect InfoTag</button><button id="sync" hidden class="subtle">Sync now</button><span id="ble">Offline</span></div>
-  <section class="columns">
-   <article class="paper"><small>AIR MAIL</small><h2 id="to"></h2>
-    <textarea id="body" maxlength="96" aria-label="Letter in Roman Hindi or English" placeholder="I kept your side of the bed warm..."></textarea>
-    <div class="hint">96 characters · English or Roman Hindi</div>
-    <div id="chips"></div>
-    <label>Open after · your local time, optional<input type="datetime-local" id="due"></label>
-    <button id="send">Seal &amp; send ♡</button>
-   </article>
-   <article><small>SHARED MAILBOX</small><h2>Our letters</h2><div id="mail"></div></article>
-  </section>
-  <details><summary>Our names, clocks &amp; special dates</summary><div class="columns"><label>Name A<input id="a" maxlength="10"></label><label>Name B<input id="b" maxlength="10"></label><label>Time zone A<select id="za"></select></label><label>Time zone B<select id="zb"></select></label><label>Together since<input type="date" id="start"></label><label>Next meeting<input type="date" id="meet"></label><label>OLED animation<select id="mood"><option>Stars</option><option>Hearts</option><option>Quiet</option></select></label></div><button id="save">Save for both</button></details>
-  <details><summary>Privacy &amp; deletion</summary><p>Lock on shared computers. Clearing a tag and deleting a mailbox are separate actions.</p><button id="wipe">Clear tag</button> <button id="erase">Delete shared mailbox</button></details>
- </div>
+  <div class="actions">
+   <button id="hug"><svg aria-hidden="true"><use href="#icon-hug"/></svg>Send a hug</button>
+   <button id="kiss"><svg aria-hidden="true"><use href="#icon-kiss"/></svg>Send a kiss</button>
+   <button id="write"><svg aria-hidden="true"><use href="#icon-letter"/></svg>Write a letter</button>
+  </div>
+  <div class="history">
+   <h2>Our mailbox</h2>
+   <div id="mail"></div>
+  </div>
+ </section>
  <output id="status" role="status"></output>
 </main>
+<dialog id="composer" aria-labelledby="to">
+ <button class="close circle" aria-label="Close">×</button>
+ <small>A LITTLE LETTER</small>
+ <h2 id="to"></h2>
+ <form id="letter">
+  <textarea id="body" autofocus maxlength="96" required aria-label="Your letter" placeholder="Something made me think of you…"></textarea>
+  <div class="fine row"><span>English or Roman Hindi</span><span id="count">0 / 96</span></div>
+  <div id="chips"></div>
+  <details id="schedule"><summary>Send later</summary><label>When to deliver, in your time<input type="datetime-local" id="due"></label></details>
+  <button id="send" class="primary">Send letter ♡</button>
+ </form>
+</dialog>
+<dialog id="preferences" aria-labelledby="prefsTitle">
+ <button class="close circle" aria-label="Close">×</button>
+ <h2 id="prefsTitle">Settings</h2>
+ <form id="profile">
+  <details><summary>Names &amp; special dates</summary>
+   <div class="fields">
+    <label>Your name<input id="myLabel" required maxlength="10"></label>
+    <label>Partner’s name<input id="theirLabel" required maxlength="10"></label>
+    <label>Together since<input type="date" id="since"></label>
+    <label>Next visit<input type="date" id="meet"></label>
+   </div>
+   <button class="primary">Save for both</button>
+  </details>
+  <details><summary>Clocks &amp; display</summary>
+   <label>Your time zone<select id="myZone"></select></label>
+   <label>Partner’s time zone<select id="theirZone"></select></label>
+   <label>InfoTag animation<select id="mood"><option>Stars</option><option>Hearts</option><option>Quiet</option></select></label>
+   <button class="primary">Save for both</button>
+  </details>
+ </form>
+ <details id="privacy"><summary>Backup &amp; sign out</summary>
+  <p>This browser remembers you. Save a private backup before you switch phones or sign out.</p>
+  <button id="copyKey" class="primary">Copy my backup</button>
+  <p class="fine">Keep it to yourself. Anyone with this backup can open your mailbox.</p>
+  <button class="plain" id="logout">Sign out on this browser</button>
+ </details>
+ <details><summary>Delete mailbox</summary><p>This removes letters and settings for both of you. Saved letters on a tag must be cleared separately.</p><button class="plain danger" id="erase">Delete for both</button></details>
+</dialog>
+<dialog id="device" aria-labelledby="deviceTitle">
+ <button class="close circle" aria-label="Close">×</button>
+ <h2 id="deviceTitle">Your InfoTag</h2>
+ <p id="tagHelp">Select Ayzen-InfoTag in the Bluetooth list, then scan the QR on its screen.</p>
+ <div class="oled" id="tagPreview"><small id="tagTimes"></small><strong id="preview"></strong><span id="symbol"></span></div>
+ <p id="ble">Ready to connect</p>
+ <button id="pair" class="primary">Scan &amp; connect</button>
+ <button id="manual" class="plain">Enter PIN instead</button>
+ <div id="verify" hidden>
+  <video id="camera" playsinline muted hidden aria-label="Scan the QR on your InfoTag"></video>
+  <form id="verifyPin">
+   <label>Six-digit PIN on the tag<input id="tagPin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" placeholder="000000"></label>
+   <button class="primary">Connect</button>
+  </form>
+  <button id="toggleCamera" class="plain">Scan QR</button>
+  <button id="stopPair" class="plain">Cancel</button>
+ </div>
+ <button id="sync" class="plain" hidden>Sync now</button>
+ <button id="wipe" class="plain danger" hidden>Clear saved message</button>
+</dialog>
+<dialog id="restore" aria-labelledby="restoreTitle">
+ <button class="close circle" aria-label="Close">×</button>
+ <h2 id="restoreTitle">Welcome back</h2>
+ <p>Paste your backup from Settings. Your old private access key works here too.</p>
+ <form id="access"><label>Mailbox backup<input id="key" type="password" required autocomplete="off"></label>
+ <button class="primary">Restore mailbox</button></form>
+</dialog>
 </body>
 </html>

@@ -5,6 +5,7 @@
 #include <ArduinoJson.h>
 #include <Preferences.h>
 #include <esp_system.h>
+#include <qrcode.h>
 #define SERVICE_UUID "7b8a0001-6a21-4d5f-9e11-123456789001"
 #define CHARACTERISTIC_UUID "7b8a0002-6a21-4d5f-9e11-123456789001"
 U8G2_SSD1306_128X64_NONAME_F_HW_I2C d(U8G2_R0,U8X8_PIN_NONE);
@@ -139,12 +140,39 @@ void gesture(uint32_t t){
  }
  center(62,hug?"A big squeeze!":"Mwah!");
 }
+void drawPairQR(esp_qrcode_handle_t qr){
+ int size=esp_qrcode_get_size(qr);
+ // Version 1 is 21 modules. Two pixels per module leave a white quiet zone.
+ int scale=64/(size+8);
+ if(!scale)return;
+ int start=(64-size*scale)/2;
+ d.drawBox(0,0,64,64);
+ d.setDrawColor(0);
+ for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+  if(esp_qrcode_get_module(qr,x,y))d.drawBox(start+x*scale,start+y*scale,scale,scale);
+ }
+ d.setDrawColor(1);
+}
 void render(){
+ static uint32_t shownPin=0;
+ uint32_t pairingPin=online&&!unlocked?code:0;
+ if(pairingPin&&shownPin==pairingPin)return;
+ shownPin=pairingPin;
  uint32_t now=millis(),elapsed=now-startPage;
  d.clearBuffer();d.setFont(u8g2_font_5x8_tr);
- if(online&&!unlocked){
-  center(12,"ENTER ON WEBSITE");d.setFont(u8g2_font_ncenB14_tr);center(39,String(code));
-  d.setFont(u8g2_font_5x8_tr);center(59,"Ayzen-InfoTag");
+ if(pairingPin){
+  char payload[16];
+  snprintf(payload,sizeof(payload),"AYZEN:%06u",unsigned(pairingPin));
+  esp_qrcode_config_t cfg={drawPairQR,2,ESP_QRCODE_ECC_MED};
+  if(esp_qrcode_generate(&cfg,payload)==ESP_OK){
+   d.drawStr(78,14,"SCAN QR");
+   d.drawStr(71,30,"OR TYPE PIN");
+   d.setFont(u8g2_font_9x15B_tr);
+   d.drawStr(70,51,payload+6);
+  }else{
+   center(15,"ENTER ON WEBSITE");
+   d.setFont(u8g2_font_ncenB14_tr);center(45,payload+6);
+  }
  }else if(elapsed<1900&&theme!="Quiet"){
   if(kind=="hug"||kind=="kiss")gesture(elapsed);
   else {sparkle(elapsed);envelope(elapsed);}
